@@ -21,6 +21,11 @@ Building AI systems that are not just autonomous, but inspectable, reproducible 
 | Project | What it does |
 | --- | --- |
 | [Agent Postbox](https://github.com/carrotreef/agent-postbox) | Contributor to a local-first AI collaboration mailbox: Skill/MCP integration and compatibility testing. |
+| [Agent Tracecheck](https://github.com/jackey668/agent-tracecheck) | Validate causal Agent traces, tool call pairing and task lifecycles. · 28 local tests |
+| [Agent Benchkit](https://github.com/jackey668/agent-benchkit) | Deterministic multi-agent DAG benchmark with fault injection and evidence scoring. · 22 local tests |
+| [Agent Artifact](https://github.com/jackey668/agent-artifact) | SHA-256 artifact manifests, verification and revision comparison. · 17 local tests |
+
+The three standalone tools have MIT-licensed, AI-assisted original source archives and synthetic examples. Download the corresponding source ZIP and extract it to run the CLI and tests. Remote CI has not been verified yet.
 
 ## ⚙️ Engineering principles
 
