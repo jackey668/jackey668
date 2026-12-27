@@ -1,0 +1,40 @@
+name: Verified Agent Workflow
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  offline:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.10', '3.12']
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/checkout@v4
+        with:
+          repository: jackey668/agent-tracecheck
+          ref: 90737eea776a152f3cddf7a77506dcd0d2c5c6e1
+          path: dependencies/tracecheck
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: jackey668/agent-benchkit
+          ref: fd17766d6d3507fcd79d7b96921d5e0bf539406e
+          path: dependencies/benchkit
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: jackey668/agent-artifact
+          ref: 4678cfc02f20bb1a3f4829a28003bc9c8ffc16c3
+          path: dependencies/artifact
+          persist-credentials: false
+      - run: python examples/verified_workflow.py --tracecheck dependencies/tracecheck --benchkit dependencies/benchkit --artifact dependencies/artifact
