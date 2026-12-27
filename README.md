@@ -1,68 +1,62 @@
 <div align="center">
 
-# jackey668
+<img src="profile-banner.svg" alt="jackey668 — graph machine learning and reliable AI agents" width="100%">
 
-**Research · Graph Machine Learning · Local-first AI Agents**
+[![Open-source tools](https://img.shields.io/badge/Open%20Source-Python-2088FF?style=flat-square&logo=python&logoColor=white)](https://github.com/jackey668?tab=repositories)
+[![Agent workflow](https://img.shields.io/badge/Verified%20Workflow-CI-0E8A72?style=flat-square&logo=githubactions&logoColor=white)](https://github.com/jackey668/jackey668/actions/workflows/verified-workflow.yml)
 
-Building AI systems that are not just autonomous, but inspectable, reproducible and useful.
+**Research-driven engineering. Evidence-backed collaboration.**
 
-![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white) ![Focus](https://img.shields.io/badge/Focus-Agent%20Engineering-6564DB)
+[Projects](#-featured-projects) · [Research](#-research) · [Workflow demo](WORKFLOW.md)
 
 </div>
 
-## 🔬 Research interests
+## ◆ About
 
-- Graph representation learning, multi-view graph clustering and zero-shot generalization.
-- Reliable multi-agent collaboration, evidence-driven workflows and reproducible experiments.
-- Practical developer tooling that runs locally without requiring model API keys.
+I work at the intersection of **graph machine learning** and **reliable AI agent engineering**. My focus is making complex systems easier to understand, test, reproduce, and use.
 
-## 🧠 Open-source work
+中文：专注图机器学习、多视图图学习与可靠 AI Agent 协作，把科研思路转化为可复现、可验证的开源工具。
 
-| Project | What it does |
-| --- | --- |
-| [Agent Postbox](https://github.com/carrotreef/agent-postbox) | Contributor to a local-first AI collaboration mailbox: Skill/MCP integration and compatibility testing. |
-| [Agent Tracecheck](https://github.com/jackey668/agent-tracecheck) | Validate causal Agent traces, tool call pairing and task lifecycles. · [Linux/Windows CI](https://github.com/jackey668/agent-tracecheck/actions/runs/51957044935) |
-| [Agent Benchkit](https://github.com/jackey668/agent-benchkit) | Deterministic multi-agent DAG benchmark with fault injection and evidence scoring. · [Linux/Windows CI](https://github.com/jackey668/agent-benchkit/actions/runs/52044626234) |
-| [Agent Artifact](https://github.com/jackey668/agent-artifact) | SHA-256 artifact manifests, verification and revision comparison. · [Linux/Windows CI](https://github.com/jackey668/agent-artifact/actions/runs/52045246188) |
+## ◆ Featured projects
 
-The three standalone tools have MIT-licensed, AI-assisted original source trees, synthetic examples and cross-platform tests. Clone current main for the latest fixes; archived source ZIPs are historical snapshots (the original Artifact ZIP predates its Windows file-handle fix). No model API key is required.
+| Project | Purpose | Evidence |
+| :--- | :--- | :--- |
+| **[Agent Postbox](https://github.com/carrotreef/agent-postbox)** | Local-first multi-agent mailbox and collaboration. Contributor: Skill/MCP, compatibility, and bounded client diagnostics. | [Collaborative work](https://github.com/carrotreef/agent-postbox/issues/1) |
+| **[Agent Tracecheck](https://github.com/jackey668/agent-tracecheck)** | Audit causal execution traces and tool/task lifecycles. | [CI](https://github.com/jackey668/agent-tracecheck/actions/runs/51957044935) |
+| **[Agent Benchkit](https://github.com/jackey668/agent-benchkit)** | Deterministic multi-agent DAG tasks, fault injection, and evidence scoring. | [CI](https://github.com/jackey668/agent-benchkit/actions/runs/52044626234) |
+| **[Agent Artifact](https://github.com/jackey668/agent-artifact)** | Verify exact artifact bytes, manifest identity, and revisions. | [CI](https://github.com/jackey668/agent-artifact/actions/runs/52045246188) |
 
-## 🔗 Verified workflow demo
+Three standalone tools: MIT-licensed, AI-assisted original source, Python 3.10+, Linux/Windows tests. Clone current main for the latest fixes; source ZIPs are historical snapshots.
 
-[Run the reproducible CPU-only handoff example](examples/verified_workflow.py). Three independent checks plus an explicit bridge distinguish logical correctness, byte integrity, and causal provenance.
+## ◆ One workflow, independent checks
 
-| Synthetic scenario | Benchkit logic | Artifact bytes | Tracecheck structure | Cross-tool binding |
-| --- | --- | --- | --- | --- |
-| Clean | pass | pass | pass | pass |
-| Wrong arithmetic, consistent hashes | reject | pass | pass | pass |
-| Byte-only tampering (LF → CRLF) | pass | reject | pass | pass |
-| Trace refers to old file bytes | pass | pass | pass | reject |
-
-Use Python 3.10+ and Git. Clone the three public repositories and check out the exact commits below. Then run the example with paths to those clean checkouts:
-
-```sh
-git clone https://github.com/jackey668/agent-tracecheck.git
-git -C agent-tracecheck checkout 90737eea776a152f3cddf7a77506dcd0d2c5c6e1
-git clone https://github.com/jackey668/agent-benchkit.git
-git -C agent-benchkit checkout fd17766d6d3507fcd79d7b96921d5e0bf539406e
-git clone https://github.com/jackey668/agent-artifact.git
-git -C agent-artifact checkout 4678cfc02f20bb1a3f4829a28003bc9c8ffc16c3
-python examples/verified_workflow.py --tracecheck agent-tracecheck --benchkit agent-benchkit --artifact agent-artifact
+```mermaid
+flowchart LR
+    A["Task DAG · Benchkit"] --> B["Exact bytes · Artifact"]
+    A --> C["Causal trace · Tracecheck"]
+    B --> D["Cross-tool binding"]
+    C --> D
+    D --> E{"Accept?"}
 ```
 
-The script calls each tool’s actual CLI, grades the receipt files, verifies all selected bytes and binds each trace artifact to its manifest entry. Only the clean scenario is accepted. An exit of 0 means all four **expected outcomes** occurred; it does not mean every scenario passed. The fixtures are generated deterministically in a temporary directory, not a live agent run, and do not prove authentication, real model accuracy, or general scientific correctness.
+[**Run the verified synthetic example →**](WORKFLOW.md) · [Cross-platform CI](https://github.com/jackey668/jackey668/actions/runs/52075838995)
 
-## ⚙️ Engineering principles
+The demo accepts a clean handoff and rejects independent faults in mathematical results, file bytes, or trace-to-manifest binding. It runs locally without model API calls. It does not establish real-agent accuracy or authenticate actors.
 
-- **Reproducibility first:** fixed inputs, documented protocols, deterministic tests.
-- **Reliable handoffs:** explicit states, stable identifiers and verifiable evidence.
-- **Local-first:** no unnecessary cloud dependencies or secret collection.
-- **Honest releases:** distinguish tested behavior from plans and limitations.
+## ◆ Research
 
----
+- Graph representation learning · multi-view graph clustering
+- Zero-shot generalization · graph and language models
+- Verifiable agent communication · reproducible experimental workflows
+
+## ◆ Engineering principles
+
+**Small, inspectable components · deterministic tests · local-first by default · honest boundaries**
+
+I prefer reproducible evidence to inflated metrics. Open-source work should be understandable, testable, and useful.
 
 <div align="center">
 
-*Explore. Build. Verify. Repeat.*
+<sub>Explore · Build · Verify · Repeat</sub>
 
 </div>
