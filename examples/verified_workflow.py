@@ -24,6 +24,7 @@ SCENARIOS = {
     "wrong_result": (False, True, True, True),
     "tampered_bytes": (True, False, True, True),
     "stale_trace": (True, True, True, False),
+    "missing_causal_parent": (True, True, False, True),
 }
 CHECKS = ("semantic", "bytes", "causality", "binding")
 CLEAN_MANIFEST_ID = "a309a33cae17bf6eb85b05544ae37b5b986c0979e229224092b8431ba3c74a2d"
@@ -115,7 +116,15 @@ def run_scenario(roots, scenario, base):
     code, grade = cli(roots, "benchkit", "grade", case_path, trace_path)
     semantic_ok = code == 0 and grade["passed"]
     execution = root / "execution.ndjson"
-    execution.write_bytes(trace_for(case, hashes))
+    trace = trace_for(case, hashes)
+    if scenario == "missing_causal_parent":
+        raw_events = trace.splitlines()
+        final = json.loads(raw_events[-1])
+        assert final["type"] == "run.finish" and len(final["parents"]) > 1
+        final["parents"].pop()
+        raw_events[-1] = encoded(final)
+        trace = b"\n".join(raw_events) + b"\n"
+    execution.write_bytes(trace)
     code, causal = cli(roots, "tracecheck", "check", execution, "--json")
     causal_ok = code == 0 and causal["valid"]
     # Byte equality is a separate gate from logical receipt correctness.
@@ -127,7 +136,8 @@ def run_scenario(roots, scenario, base):
                   and all(published[tid] == (tid, entries[name]) for tid, name in names.items()))
     checks = dict(zip(CHECKS, (semantic_ok, bytes_ok, causal_ok, binding_ok)))
     return {"checks": checks, "accepted": all(checks.values()), "manifest_id": manifest["manifest_id"],
-            "semantic_issues": [issue["code"] for issue in grade["issues"]]}
+            "semantic_issues": [issue["code"] for issue in grade["issues"]],
+            "causal_diagnostics": [issue["code"] for issue in causal["diagnostics"]]}
 
 
 def main():
@@ -150,6 +160,11 @@ def main():
     expected = all(tuple(results[name]["checks"][key] for key in CHECKS) == checks
                    for name, checks in SCENARIOS.items())
     expected = expected and results["clean"]["manifest_id"] == CLEAN_MANIFEST_ID
+    expected = expected and results["missing_causal_parent"]["manifest_id"] == CLEAN_MANIFEST_ID
+    expected = expected and results["missing_causal_parent"]["causal_diagnostics"] == [
+        "run.causal", "run.missing_finish"]
+    expected = expected and all(not results[name]["causal_diagnostics"] for name in SCENARIOS
+                                if name != "missing_causal_parent")
     print(json.dumps({"expected_outcomes": expected, "scenarios": results}, indent=2, sort_keys=True))
     return 0 if expected else 1
 
