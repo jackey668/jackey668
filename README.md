@@ -41,7 +41,7 @@ flowchart LR
 
 [**Run the verified synthetic example →**](WORKFLOW.md) · [Cross-platform CI](https://github.com/jackey668/jackey668/actions/runs/52075838995)
 
-The demo accepts a clean handoff and rejects independent faults in mathematical results, file bytes, or trace-to-manifest binding. It runs locally without model API calls. It does not establish real-agent accuracy or authenticate actors.
+The demo accepts a clean handoff and rejects independent faults in mathematical results, file bytes, causal event dependencies, or trace-to-manifest binding. It runs locally without model API calls. It does not establish real-agent accuracy or authenticate actors.
 
 ## ◆ Research
 
