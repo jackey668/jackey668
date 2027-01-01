@@ -3,7 +3,7 @@
 <img src="profile-banner.svg" alt="jackey668 — graph machine learning and reliable AI agents" width="100%">
 
 [![Open-source tools](https://img.shields.io/badge/Open%20Source-Python-2088FF?style=flat-square&logo=python&logoColor=white)](https://github.com/jackey668?tab=repositories)
-[![Agent workflow](https://img.shields.io/badge/Verified%20Workflow-CI-0E8A72?style=flat-square&logo=githubactions&logoColor=white)](https://github.com/jackey668/jackey668/actions/workflows/verified-workflow.yml)
+[![Pinned demo CI](https://img.shields.io/badge/Pinned%20Demo-CI-0E8A72?style=flat-square&logo=githubactions&logoColor=white)](https://github.com/jackey668/jackey668/actions/workflows/verified-workflow.yml?query=branch%3Amain+event%3Apush)
 
 **Research-driven engineering. Evidence-backed collaboration.**
 
@@ -22,11 +22,11 @@ I work at the intersection of **graph machine learning** and **reliable AI agent
 | Project | Purpose | Evidence |
 | :--- | :--- | :--- |
 | **[Agent Postbox](https://github.com/carrotreef/agent-postbox)** | Local-first multi-agent mailbox and collaboration. Contributor: Skill/MCP, compatibility, and bounded client diagnostics. | [Collaborative work](https://github.com/carrotreef/agent-postbox/issues/1) |
-| **[Agent Tracecheck](https://github.com/jackey668/agent-tracecheck)** | Audit causal execution traces and tool/task lifecycles. | [CI](https://github.com/jackey668/agent-tracecheck/actions/runs/51957044935) |
-| **[Agent Benchkit](https://github.com/jackey668/agent-benchkit)** | Deterministic multi-agent DAG tasks, fault injection, and evidence scoring. | [CI](https://github.com/jackey668/agent-benchkit/actions/runs/52044626234) |
-| **[Agent Artifact](https://github.com/jackey668/agent-artifact)** | Verify exact artifact bytes, manifest identity, and revisions. | [CI](https://github.com/jackey668/agent-artifact/actions/runs/52045246188) |
+| **[Agent Tracecheck](https://github.com/jackey668/agent-tracecheck)** | Audit causal execution traces and tool/task lifecycles. | [Main CI](https://github.com/jackey668/agent-tracecheck/actions/workflows/ci.yml?query=branch%3Amain+event%3Apush) |
+| **[Agent Benchkit](https://github.com/jackey668/agent-benchkit)** | Deterministic multi-agent DAG tasks, fault injection, and evidence scoring. | [Main CI](https://github.com/jackey668/agent-benchkit/actions/workflows/ci.yml?query=branch%3Amain+event%3Apush) |
+| **[Agent Artifact](https://github.com/jackey668/agent-artifact)** | Verify exact artifact bytes, manifest identity, and revisions. | [Main CI](https://github.com/jackey668/agent-artifact/actions/workflows/ci.yml?query=branch%3Amain+event%3Apush) |
 
-Three standalone tools: MIT-licensed, AI-assisted original source, Python 3.10+, Linux/Windows tests. Clone current main for the latest fixes; source ZIPs are historical snapshots.
+Three standalone tools: MIT-licensed, AI-assisted original source, Python 3.10+, Linux/Windows tests. Main CI links show each tool’s independent main-branch push workflow history. Clone current main for the latest fixes; source ZIPs are historical snapshots.
 
 ## ◆ One workflow, independent checks
 
@@ -39,9 +39,9 @@ flowchart LR
     D --> E{"Accept?"}
 ```
 
-[**Run the verified synthetic example →**](WORKFLOW.md) · [Cross-platform CI](https://github.com/jackey668/jackey668/actions/runs/52075838995)
+[**Run the verified synthetic example →**](WORKFLOW.md) · [Pinned demo CI](https://github.com/jackey668/jackey668/actions/workflows/verified-workflow.yml?query=branch%3Amain+event%3Apush)
 
-The demo accepts a clean handoff and rejects independent faults in mathematical results, file bytes, causal event dependencies, or trace-to-manifest binding. It runs locally without model API calls. It does not establish real-agent accuracy or authenticate actors.
+The demo uses the exact dependency commits listed in [WORKFLOW.md](WORKFLOW.md), independently of each tool’s current main branch. Its CI verifies that pinned combination, not all later standalone changes. It accepts a clean handoff and rejects independent faults in mathematical results, file bytes, causal event dependencies, or trace-to-manifest binding. It runs locally without model API calls. It does not establish real-agent accuracy or authenticate actors.
 
 ## ◆ Research
 
